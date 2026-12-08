@@ -1,0 +1,16 @@
+%out 01-matrix-basics/relu
+\begin{tikzpicture}
+\draw[axis] (-3.45,0) -- (3.5,0) node[note,right] {$x$};
+\draw[axis] (0,-1.75) -- (0,3.35) node[note,above] {$y$};
+\draw[gridlines] (0,1) -- (1,1) -- (1,0);
+\draw[muted,thin] (-1,-0.08) -- (-1,0.08) node[note,above] {$-1$};
+\draw[muted,thin] (1,0.08) -- (1,-0.08) node[note,below] {$1$};
+\draw[muted,thin] (0.08,1) -- (-0.08,1) node[note,left] {$1$};
+\draw[ghost,thick] (-2.85,-1.425) -- (2.85,1.425)
+  node[note,right] {$y=ax$ (example: $a=\frac{1}{2}$)};
+\draw[accent,very thick] (-2.85,0) -- (0,0) -- (2.85,2.85)
+  node[note,right,text=accent] {$y=\max(0,x)$};
+\fill[accent] (-1,0) circle (1.7pt);
+\fill[accent] (1,1) circle (1.7pt);
+\node[note] at (0.8,-2.2) {Matching at $x=-1$ requires $a=0$; matching at $x=1$ requires $a=1$.};
+\end{tikzpicture}

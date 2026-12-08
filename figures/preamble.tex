@@ -1,0 +1,26 @@
+\documentclass[tikz,border=6pt,multi=tikzpicture]{standalone}
+\usetikzlibrary{arrows.meta,backgrounds,positioning,calc,fit,matrix,patterns,angles,quotes,shapes.geometric,decorations.markings,intersections,3d}
+\definecolor{ink}{HTML}{193049}
+\definecolor{muted}{HTML}{456078}
+\definecolor{accent}{HTML}{006C69}
+\tikzset{
+  every picture/.style={font=\sffamily,text=ink,thick,x=1cm,y=1cm,show background rectangle,background rectangle/.style={fill=white,draw=none}},
+  box/.style={draw=ink,fill=blue!4,minimum height=7mm,minimum width=9mm},
+  selected node/.style={box,draw=accent,fill=teal!12},
+  arr/.style={draw=ink,-{Stealth[length=2mm]}},
+  note/.style={font=\footnotesize\sffamily,text=muted},
+  % ---- 数学插图 ----
+  mat/.style={matrix of math nodes,left delimiter=[,right delimiter=],
+    nodes={minimum width=8mm,minimum height=7mm,anchor=center,inner sep=1pt},
+    column sep=3mm,row sep=2mm},
+  matname/.style={font=\footnotesize\sffamily,text=muted},
+  hlt/.style={draw=accent,rounded corners=1mm,inner sep=1.2mm},
+  axis/.style={draw=muted,thin,-{Stealth[length=1.6mm]}},
+  gridlines/.style={draw=gray!25,very thin},
+  vec/.style={draw=ink,thick,-{Stealth[length=2mm]}},
+  imgvec/.style={draw=accent,thick,-{Stealth[length=2mm]}},
+  ghost/.style={draw=muted,dashed,thin},
+  shape/.style={draw=ink,thin},
+  imgshape/.style={draw=accent,fill=teal!12,thick},
+  paneltitle/.style={font=\footnotesize\sffamily,text=ink}
+}

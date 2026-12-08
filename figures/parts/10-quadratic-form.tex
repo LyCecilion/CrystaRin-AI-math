@@ -1,0 +1,25 @@
+%out 01-matrix-basics/quadratic-form
+\begin{tikzpicture}
+\begin{scope}
+  \node[paneltitle] at (0,2.95) {Positive definite: $3s^2+t^2$};
+  \draw[axis] (-2.18,0) -- (2.22,0) node[note,right] {$s$};
+  \draw[axis] (0,-2.18) -- (0,2.22) node[note,above] {$t$};
+  \foreach \level in {1,2,4} {
+    \draw[imgshape,fill=none] (0,0) ellipse[x radius={sqrt(\level/3)},y radius={sqrt(\level)}];
+  }
+  \node[note] at (0,-2.67) {Levels (inner to outer): $1$, $2$, $4$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+  \node[paneltitle] at (0,2.95) {Indefinite: $s^2-t^2$};
+  \draw[axis] (-2.18,0) -- (2.22,0) node[note,right] {$s$};
+  \draw[axis] (0,-2.18) -- (0,2.22) node[note,above] {$t$};
+  \foreach \sign in {-1,1} {
+    \draw[imgshape,fill=none] plot[domain=-1.75:1.75,samples=51,variable=\u]
+      ({\sign*sqrt(1+\u*\u)},\u);
+    \draw[draw=ink,thick] plot[domain=-1.75:1.75,samples=51,variable=\u]
+      (\u,{\sign*sqrt(1+\u*\u)});
+  }
+  \draw[imgshape] (-1.67,-2.67) -- (-1.12,-2.67) node[note,right] {level $1$};
+  \draw[draw=ink,thick] (0.15,-2.67) -- (0.7,-2.67) node[note,right] {level $-1$};
+\end{scope}
+\end{tikzpicture}

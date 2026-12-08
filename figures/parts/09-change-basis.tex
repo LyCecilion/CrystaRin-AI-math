@@ -1,0 +1,15 @@
+%out 01-matrix-basics/change-basis
+\begin{tikzpicture}[x=1.42cm,y=1.42cm]
+\draw[draw=muted!38,thin,densely dotted] (0,1) -- (3,1) -- (3,0);
+\draw[axis] (-0.35,0) -- (3.68,0) node[note,right] {$x$};
+\draw[axis] (0,-1.24) -- (0,2.45) node[note,above] {$y$};
+\draw[muted,thin] (3,0.04) -- (3,-0.04) node[note,below] {$3$};
+\draw[muted,thin] (0.04,1) -- (-0.04,1) node[note,left] {$1$};
+\draw[ghost] (1,1) -- (2,2) -- (3,1);
+\draw[imgvec] (0,0) -- (1,1) node[note,above left] {$v_1$};
+\draw[imgvec] (0,0) -- (1,-1) node[note,below right] {$v_2$};
+\draw[vec] (0,0) -- (3,1);
+\fill[muted] (2,2) circle[radius=1.2pt] node[note,above] {$2v_1$};
+\node[note,above right] at (2.5,1.5) {$+v_2$};
+\node[note,align=left,right=2mm] at (3,1) {$2v_1+v_2$\\Old: $(3,1)$\\New: $(2,1)$};
+\end{tikzpicture}

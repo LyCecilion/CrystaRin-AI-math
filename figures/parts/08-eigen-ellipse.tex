@@ -1,0 +1,14 @@
+%out 01-matrix-basics/eigen-ellipse
+\begin{tikzpicture}[x=1.17cm,y=1.17cm]
+\draw[imgshape,rotate=45] (0,0) ellipse[x radius=3,y radius=1];
+\draw[axis] (-2.55,0) -- (2.65,0) node[note,right] {$x$};
+\draw[axis] (0,-2.55) -- (0,2.65) node[note,above] {$y$};
+\draw[ghost] (0,0) circle[radius=1];
+\draw[gridlines] (225:3) -- (45:3) (135:1) -- (-45:1);
+\draw[imgvec] (0,0) -- (45:3);
+\draw[vec] (0,0) -- (1,1);
+\draw[vec] (0,0) -- (1,-1);
+\node[note,align=center] at (0.65,1.39) {$v_1$\\$(1,1)$};
+\node[note,right] at (2.26,2.12) {$\lambda=3$};
+\node[note,align=left,below right] at (1,-1) {$v_2=(1,-1)$\\$\lambda=1$};
+\end{tikzpicture}

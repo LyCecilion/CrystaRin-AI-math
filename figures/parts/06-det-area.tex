@@ -1,0 +1,27 @@
+%out 01-matrix-basics/det-area
+\begin{tikzpicture}
+\begin{scope}
+  \node[paneltitle] at (1,1.85) {$S$: stretch};
+  \draw[axis] (-0.25,0) -- (2.35,0);
+  \draw[axis] (0,-0.22) -- (0,1.45);
+  \draw[imgshape] (0,0) rectangle (2,1);
+  \draw[ghost] (0,0) rectangle (1,1);
+  \node[note] at (1,-0.56) {$\det S=2$\qquad area $=2$};
+\end{scope}
+\begin{scope}[xshift=4cm]
+  \node[paneltitle] at (1,1.85) {$H$: shear};
+  \draw[axis] (-0.25,0) -- (2.35,0);
+  \draw[axis] (0,-0.22) -- (0,1.45);
+  \draw[imgshape] (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+  \draw[ghost] (0,0) rectangle (1,1);
+  \node[note] at (1,-0.56) {$\det H=1$\qquad area $=1$};
+\end{scope}
+\begin{scope}[xshift=8cm]
+  \node[paneltitle] at (1.5,1.85) {$F$: flatten};
+  \draw[axis] (-0.25,0) -- (3.35,0) node[note,right] {$x$};
+  \draw[axis] (0,-0.22) -- (0,1.45);
+  \draw[ghost] (0,0) rectangle (1,1);
+  \draw[imgshape,very thick] (0,0) -- (3,0);
+  \node[note] at (1.5,-0.56) {$\det F=0$\qquad area $=0$};
+\end{scope}
+\end{tikzpicture}

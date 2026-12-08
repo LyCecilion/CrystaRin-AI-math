@@ -1,0 +1,17 @@
+%out 01-matrix-basics/multiply-rowcol
+\begin{tikzpicture}
+\matrix (A) [mat] at (0,0) {2&3\\1&4\\};
+\matrix (B) [mat] at (5,0) {4&6\\5&3\\};
+\matrix (P) [mat] at (10,0) {23&21\\24&18\\};
+\node at (2.5,0) {$\times$};
+\node at (7.5,0) {$=$};
+\node[matname,below=2mm of A.south] {$A$: buyer $\times$ goods};
+\node[matname,below=2mm of B.south] {$B$: goods $\times$ shop};
+\node[matname,below=2mm of P.south] {$AB$: buyer $\times$ shop};
+\node[hlt,fit=(A-2-1)(A-2-2)] (row) {};
+\node[hlt,fit=(B-1-2)(B-2-2)] (col) {};
+\node[hlt,fit=(P-2-2)] (cell) {};
+\node[note,anchor=east] at (-1.3,-0.35) {row 2 of $A$};
+\node[note,above=3mm of B.north] {column 2 of $B$};
+\draw[arr,accent] (cell.east) -- ++(0.9,0) node[note,right] {$1\cdot6+4\cdot3=18$};
+\end{tikzpicture}

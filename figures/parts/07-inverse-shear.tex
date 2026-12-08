@@ -1,0 +1,23 @@
+%out 01-matrix-basics/inverse-shear
+\begin{tikzpicture}[x=1.25cm,y=1.25cm]
+\begin{scope}
+  \node[paneltitle] at (0.5,1.55) {Unit square};
+  \draw[ghost] (0,0) rectangle (1,1);
+  \fill[accent] (1,1) circle[radius=1.6pt];
+  \node[note,below] at (0.5,-0.2) {Corner $(1,1)$};
+\end{scope}
+\draw[arr] (1.35,0.5) -- (2.7,0.5) node[note,midway,above=1mm] {$H$};
+\begin{scope}[xshift=3.8cm]
+  \node[paneltitle] at (1,1.55) {Sheared square};
+  \draw[imgshape] (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+  \fill[accent] (2,1) circle[radius=1.6pt];
+  \node[note,below] at (1,-0.2) {Corner $(2,1)$};
+\end{scope}
+\draw[arr] (5.35,0.5) -- (6.7,0.5) node[note,midway,above=1mm] {$H^{-1}$};
+\begin{scope}[xshift=8.8cm]
+  \node[paneltitle] at (0.5,1.55) {Unit square restored};
+  \draw[imgshape] (0,0) rectangle (1,1);
+  \fill[accent] (1,1) circle[radius=1.6pt];
+  \node[note,below] at (0.5,-0.2) {Corner $(1,1)$};
+\end{scope}
+\end{tikzpicture}

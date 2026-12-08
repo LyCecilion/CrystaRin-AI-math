@@ -1,0 +1,26 @@
+%out 01-matrix-basics/basic-transforms
+\begin{tikzpicture}
+\foreach \name/\caption/\panelx/\panely/\firstx/\firsty/\secondx/\secondy/\cornerx/\firstlabel/\secondlabel in {
+  S/{horizontal stretch}/0/0/2/0/0/1/2/below/left,
+  H/{shear}/5.4/0/1/0/1/1/2/below/above left,
+  R/{$90^\circ$ counterclockwise}/0/-3.65/0/1/-1/0/-1/above right/below,
+  J/{reflection across the $y$-axis}/5.4/-3.65/-1/0/0/1/-1/below/above left%
+}{
+  \begin{scope}[shift={(\panelx,\panely)}]
+    \node[paneltitle] at (0.5,2.05) {$\name$: \caption};
+    \draw[gridlines] (-1,0) grid (2,1);
+    \path[imgshape] (0,0) -- (\firstx,\firsty) -- (\cornerx,1) -- (\secondx,\secondy) -- cycle;
+    \draw[axis] (-1.35,0) -- (2.35,0) node[note,right] {$x$};
+    \draw[axis] (0,-0.45) -- (0,1.55) node[note,above] {$y$};
+    \draw[ghost] (0,0) rectangle (1,1);
+    \draw[imgvec] (0,0) -- (\firstx,\firsty) node[note,\firstlabel,text=accent] {$\name e_1$};
+    \draw[imgvec] (0,0) -- (\secondx,\secondy) node[note,\secondlabel,text=accent] {$\name e_2$};
+  \end{scope}
+}
+\begin{scope}[shift={(0,-4.65)}]
+  \draw[ghost] (-0.1,0) -- (0.6,0) node[note,right] {unit square};
+  \draw[imgshape] (2.55,-0.11) rectangle (3.25,0.11);
+  \node[note,right] at (3.25,0) {image};
+  \node[note,anchor=west] at (5.0,0) {$e_1=(1,0),\quad e_2=(0,1)$};
+\end{scope}
+\end{tikzpicture}

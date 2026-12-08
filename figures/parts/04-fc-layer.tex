@@ -1,0 +1,24 @@
+%out 01-matrix-basics/fc-layer
+\begin{tikzpicture}
+\matrix (W) [mat] at (-0.95,0) {1&1\\2&-1\\0&1\\};
+\matrix (b) [mat] at (1.2,0) {0\\1\\-1\\};
+\node[box] (x1) at (-5.5,0.92) {$x_1=2$};
+\node[box] (x2) at (-5.5,-0.92) {$x_2=3$};
+\node[paneltitle] at (-5.5,1.9) {Inputs};
+\node[paneltitle] at (-0.95,1.9) {Weights $W$};
+\node[paneltitle] at (1.2,1.9) {Bias $b$};
+\node[paneltitle] at (5.55,1.9) {Outputs};
+
+\foreach \row/\result/\sum in {
+  1/5/{1\cdot2+1\cdot3+0},
+  2/2/{2\cdot2-1\cdot3+1},
+  3/2/{0\cdot2+1\cdot3-1}
+}{
+  \node[hlt,inner sep=0.6mm,fit=(W-\row-1)(W-\row-2)] (weights) {};
+  \node[selected node] (z) at (5.55,0 |- W-\row-2.center) {$z_{\row}=\result$};
+  \draw[arr,thin] (x1.east) -- ($(weights.west)+(-0.31,0.12)$);
+  \draw[arr,thin,dashed] (x2.east) -- ($(weights.west)+(-0.31,-0.12)$);
+  \draw[arr,accent] ($(b-\row-1.east)+(0.43,0)$) -- node[note,above=2pt] {$\sum$} (z.west);
+}
+\node[paneltitle] at (0.1,-1.95) {$z=Wx+b$};
+\end{tikzpicture}

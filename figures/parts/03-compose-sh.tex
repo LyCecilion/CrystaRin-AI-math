@@ -1,0 +1,22 @@
+%out 01-matrix-basics/compose-sh
+\begin{tikzpicture}
+\foreach \panelx/\panely/\caption/\style/\rightedge/\topstart/\topend in {
+  0/0/{Unit square}/ghost/1/0/1,
+  7.1/0/{After $H$}/imgshape/1/1/2,
+  7.1/-4.35/{After $S$}/imgshape/2/2/4,
+  0/-4.35/{Direct: $SH=\left[\begin{array}{@{}cc@{}}2&2\\0&1\end{array}\right]$}/imgshape/2/2/4
+}{
+  \begin{scope}[shift={(\panelx,\panely)}]
+    \node[paneltitle] at (2,1.95) {\caption};
+    \draw[gridlines] (0,0) grid (4,1);
+    \draw[axis] (-0.25,0) -- (4.45,0) node[note,right] {$x$};
+    \draw[axis] (0,-0.25) -- (0,1.45) node[note,above] {$y$};
+    \path[\style] (0,0) -- (\rightedge,0) -- (\topend,1) -- (\topstart,1) -- cycle;
+    \fill[accent] (\topend,1) circle (1.6pt) node[note,above=1pt] {$(\topend,1)$};
+  \end{scope}
+}
+\draw[arr] (4.95,0.52) -- node[note,above] {$H$} (6.55,0.52);
+\draw[arr] (9.1,-0.7) -- node[note,right] {$S$} (9.1,-1.95);
+\draw[arr] (2,-0.7) -- node[note,right] {$SH$} (2,-1.95);
+\node[paneltitle] at (5.75,-3.83) {$=$};
+\end{tikzpicture}

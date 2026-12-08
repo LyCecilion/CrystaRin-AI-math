@@ -1,0 +1,29 @@
+# 改写过程中的临时目录（汇编完成后删除）
+.rewrite/
+
+### LaTeX ###
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+*.synctex.gz
+
+### Linux ###
+*~
+.directory
+.fuse_hidden*
+
+### macOS ###
+.DS_Store
+._*
+
+### Vim ###
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]*.un~
+
+### VisualStudioCode ###
+.vscode/*
+!.vscode/settings.json
+.history/
