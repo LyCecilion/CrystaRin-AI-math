@@ -1,0 +1,37 @@
+%out 07-optimization-basics/positive-definite-sections
+\begin{tikzpicture}
+\tikzset{bowl mesh/.style={muted!40,thin},wide section/.style={ink,dashed,thick},narrow section/.style={accent,thick}}
+\begin{scope}[x={(1.12cm,-0.27cm)},y={(-0.73cm,-0.46cm)},z={(0cm,0.88cm)}]
+  \node[paneltitle] at (0,0,4.35) {Quadratic surface};
+  \foreach \height in {0.24,0.65,1.25,2.1,3.24} {
+    \draw[bowl mesh,domain=0:360,samples=73,smooth,variable=\a]
+      plot ({sqrt(\height)*cos(\a)},{sqrt(\height/2)*sin(\a)},\height);
+  }
+  \foreach \angle in {45,135,225,315} {
+    \draw[bowl mesh,domain=0:1.8,samples=25,smooth,variable=\r]
+      plot ({\r*cos(\angle)},{\r*sin(\angle)/sqrt(2)},{\r^2});
+  }
+  \draw[wide section,domain=-1.8:1.8,samples=41,smooth,variable=\t]
+    plot (\t,0,{(\t)^2});
+  \draw[narrow section,domain=-1.273:1.273,samples=41,smooth,variable=\t]
+    plot (0,\t,{2*(\t)^2});
+  \fill[ink] (0,0,0) circle[radius=1.8pt] node[note,below] {$(1,-1)$};
+\end{scope}
+\begin{scope}[xshift=6.35cm,x=1.56cm,y=0.95cm]
+  \node[paneltitle] at (0,4.03) {Vertical sections through the minimum};
+  \draw[axis] (-1.34,0) -- (1.48,0) node[note,right] {$t$};
+  \draw[axis] (0,-0.12) -- (0,3.27) node[note,above] {$f$};
+  \node[note,below left] at (0,0) {$0$};
+  \draw[ghost] (0,1) -- (1,1) (0,2) -- (1,2) -- (1,0);
+  \node[note,left] at (0,1) {$1$};
+  \node[note,left] at (0,2) {$2$};
+  \node[note,below] at (1,0) {$1$};
+  \draw[wide section,domain=-1.18:1.18,samples=41,smooth,variable=\t]
+    plot (\t,{(\t)^2}) node[note,right] {$t^2$ ($x_1$ varies)};
+  \draw[narrow section,domain=-1.18:1.18,samples=41,smooth,variable=\t]
+    plot (\t,{2*(\t)^2}) node[note,right] {$2t^2$ ($x_2$ varies)};
+  \fill[ink] (0,0) circle[radius=1.8pt];
+  \fill[ink] (1,1) circle[radius=1.8pt];
+  \fill[accent] (1,2) circle[radius=1.8pt];
+\end{scope}
+\end{tikzpicture}

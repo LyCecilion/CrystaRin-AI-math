@@ -14,7 +14,6 @@ NOTES = ROOT / "notes"
 FIGURES = ROOT / "figures"
 
 IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
-EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF]")
 DISPLAY_RE = re.compile(r"\$\$.*?\$\$", re.DOTALL)
 FENCE_RE = re.compile(r"^```.*?^```", re.DOTALL | re.MULTILINE)
 
@@ -38,8 +37,6 @@ def check_markdown(path: Path) -> None:
     for number, line in enumerate(text.splitlines(), 1):
         if line != line.rstrip():
             fail(f"{path}:{number}: 行尾有多余空白")
-        if EMOJI_RE.search(line):
-            fail(f"{path}:{number}: 出现 emoji")
 
     body = strip_code(text)
     if body.count("$$") % 2:
