@@ -1,0 +1,39 @@
+%out 08-optimization-theory/ray-vs-tangent
+\begin{tikzpicture}
+\tikzset{outside ray/.style={vec,draw=orange!75!black,densely dashed}}
+\begin{scope}
+  \node[paneltitle] at (.55,3.18) {Corner of a polygon};
+  \fill[teal!12] (0,0) rectangle (2.38,2.36);
+  \draw[axis] (-1.3,0) -- (2.56,0) node[note,right,inner sep=2pt] {$x_1$};
+  \draw[axis] (0,-1.14) -- (0,2.56) node[note,above,inner sep=2pt] {$x_2$};
+  \node[note,text=accent,align=center] at (1.33,1.89)
+    {$D$\\[-1pt] $x_1\ge 0,\ x_2\ge 0$};
+  \draw[imgvec] (0,0) -- (1.47,0);
+  \draw[imgvec] (0,0) -- (0,1.47);
+  \draw[imgvec] (0,0) -- (1.06,1.06);
+  \draw[outside ray] (0,0) -- (-.79,-.79);
+  \node[note,text=orange!75!black,below] at (-.79,-.79) {outside $D$};
+  \fill[ink] (0,0) circle (1.35pt);
+  \node[note,below right,inner sep=2pt] at (0,0) {$O$};
+\end{scope}
+
+\begin{scope}[xshift=6.8cm]
+  \node[paneltitle] at (0,3.18) {Curved boundary};
+  \begin{scope}
+    \clip (-1.78,-.63) rectangle (1.78,2.36);
+    \fill[teal!12] plot[domain=-1.6:1.6,samples=65] (\x,{(\x)^2}) -- cycle;
+    \draw[draw=ink,thin,domain=-1.6:1.6,samples=65] plot (\x,{(\x)^2});
+  \end{scope}
+  \draw[axis] (-1.78,0) -- (1.87,0) node[note,right,inner sep=2pt] {$x_1$};
+  \draw[axis] (0,-1.14) -- (0,2.56) node[note,above,inner sep=2pt] {$x_2$};
+  \node[note,text=accent,align=center] at (-.73,2.02) {$D$\\[-1pt] $x_2\ge x_1^2$};
+  \draw[imgvec,domain=0:1.18,samples=41] plot (\x,{\x^2});
+  \node[note,text=accent,anchor=west,inner sep=2pt] at (1.22,1.42)
+    {$(t,t^2)$};
+  \draw[outside ray] (0,0) -- (1.51,0);
+  \node[note,text=orange!75!black,align=center,anchor=north] at (1.05,-.13)
+    {$(t,0)$\\[-1pt] outside $D$};
+  \fill[ink] (0,0) circle (1.35pt);
+  \node[note,below left,inner sep=2pt] at (0,0) {$O$};
+\end{scope}
+\end{tikzpicture}

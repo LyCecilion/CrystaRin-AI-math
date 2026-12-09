@@ -1,0 +1,13 @@
+%out 04-norms-distances/whitening
+\begin{tikzpicture}
+\draw[axis] (-2,0)--(2,0) node[right,note] {$x_1$};\draw[axis] (0,-1.8)--(0,1.85) node[above,note] {$x_2$};
+\begin{scope}[rotate=41.4375]
+\draw[accent] (0,0) ellipse (2.06532 and .48419);
+\draw[vec] (0,0)--(2.06532,0);\draw[vec] (0,0)--(0,.48419);
+\end{scope}
+\draw[arr] (2.7,.25)--node[above,note] {rotate, rescale}(5.15,.25);
+\begin{scope}[shift={(7,0)}]
+\draw[axis] (-1.5,0)--(1.6,0) node[right,note] {$y_1$};\draw[axis] (0,-1.5)--(0,1.65) node[above,note] {$y_2$};
+\draw[accent] (0,0) circle (1);\draw[vec] (0,0)--(1,0);\draw[vec] (0,0)--(0,1);
+\end{scope}
+\end{tikzpicture}

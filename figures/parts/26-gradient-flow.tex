@@ -1,0 +1,7 @@
+%out 05-matrix-calculus/gradient-flow
+\begin{tikzpicture}
+\node[box] (w) at (0,1) {$w$};\node[box] (x) at (0,0) {$x$};\node[box] (b) at (0,-1) {$b$};
+\node[selected node] (z) at (2.8,0) {$z=wx+b$};\node[box] (a) at (5.5,0) {$a=z^2$};\node[box] (l) at (8.7,0) {$L=(a-y)^2/2$};\node[box] (y) at (8.7,1.3) {$y$};
+\foreach \n in {x,w,b}{\draw[arr] (\n)--(z);} \draw[arr] (z)--(a);\draw[arr] (a)--(l);\draw[arr] (y)--(l);
+\draw[imgvec] (8.7,-1.1)--node[below,note] {chain rule: multiply local derivatives}(2.8,-1.1);
+\end{tikzpicture}

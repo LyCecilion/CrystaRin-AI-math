@@ -1,0 +1,36 @@
+%out 02-matrix-operations/vec-order
+\begin{tikzpicture}
+\tikzset{
+  order matrix/.style={mat,column sep=7mm,row sep=8mm,
+    nodes={font=\small,minimum width=5mm,minimum height=5mm,inner sep=0pt}},
+  order sequence/.style={mat,column sep=1mm,
+    nodes={font=\small,minimum width=4.8mm,minimum height=4.8mm,inner sep=0pt}},
+  read step/.style={arr,draw=muted,thin,shorten >=.5mm,shorten <=.5mm}
+}
+\node[paneltitle] at (-2.8,1.85) {Read $Z$ by column};
+\node[paneltitle] at ( 2.8,1.85) {Read $Z$ by row};
+\matrix (C) [order matrix] at (-2.8,.65) {1&3&5\\2&4&6\\};
+\matrix (R) [order matrix] at ( 2.8,.65) {1&3&5\\2&4&6\\};
+\node[hlt,inner sep=.4mm,fit=(C-2-1)] (c) {};
+\node[hlt,inner sep=.4mm,fit=(R-2-1)] (r) {};
+
+\draw[read step] (C-1-1.south) -- (c.north);
+\draw[read step] (c.north east) -- (C-1-2.south west);
+\draw[read step] (C-1-2.south) -- (C-2-2.north);
+\draw[read step] (C-2-2.north east) -- (C-1-3.south west);
+\draw[read step] (C-1-3.south) -- (C-2-3.north);
+\draw[read step] (R-1-1.east) -- (R-1-2.west);
+\draw[read step] (R-1-2.east) -- (R-1-3.west);
+\draw[read step] (R-1-3.south west) -- (r.north east);
+\draw[read step] (r.east) -- (R-2-2.west);
+\draw[read step] (R-2-2.east) -- (R-2-3.west);
+
+\node[matname] at (-2.8,-.68) {$\mathop{\mathrm{vec}}\nolimits(Z)^{\mathsf T}$};
+\node[matname] at ( 2.8,-.68) {$\mathop{\mathrm{rvec}}\nolimits(Z)$};
+\matrix (VC) [order sequence] at (-2.8,-1.25) {1&2&3&4&5&6\\};
+\matrix (VR) [order sequence] at ( 2.8,-1.25) {1&3&5&2&4&6\\};
+\node[hlt,inner sep=.35mm,fit=(VC-1-2)] (second) {};
+\node[hlt,inner sep=.35mm,fit=(VR-1-4)] (fourth) {};
+\node[note,below=1mm of second.south] {2nd};
+\node[note,below=1mm of fourth.south] {4th};
+\end{tikzpicture}

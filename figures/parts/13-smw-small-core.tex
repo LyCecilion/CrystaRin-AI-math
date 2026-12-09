@@ -1,0 +1,18 @@
+%out 02-matrix-operations/smw-small-core
+\begin{tikzpicture}
+\tikzset{factor/.style={box,font=\footnotesize\sffamily,align=center,inner sep=2mm}}
+\node[factor] (W) at (-4,1.4) {$W=G^{-1}U$\\$n\times k$};
+\node[factor] (D) at ( 0,1.4) {$D=I_k+V^{\mathsf T}W$\\$k\times k$};
+\node[factor] (right) at (4,1.4) {$V^{\mathsf T}G^{-1}$\\$k\times n$};
+\node[factor,selected node,double,double distance=.6pt] (inverse) at (0,-.15)
+  {$D^{-1}$\\$k\times k$};
+\node[factor] (correction) at (0,-1.7)
+  {$WD^{-1}(V^{\mathsf T}G^{-1})$\\$n\times n$};
+
+\draw[arr] (W.east) -- (D.west);
+\draw[arr,accent] (D.south) -- (inverse.north)
+  node[note,midway,right=1mm] {invert only $D$};
+\draw[arr] (inverse.south) -- (correction.north);
+\draw[arr,rounded corners=2mm] (W.south) |- (correction.west);
+\draw[arr,rounded corners=2mm] (right.south) |- (correction.east);
+\end{tikzpicture}

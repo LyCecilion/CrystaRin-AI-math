@@ -1,0 +1,14 @@
+%out 03-matrix-decompositions/singular-axes
+\begin{tikzpicture}
+\draw[axis] (-1.55,0)--(1.65,0); \draw[axis] (0,-1.4)--(0,1.5);
+\draw[ghost] (0,0) circle (1);
+\draw[vec] (0,0)--(1,0) node[below right,note] {$v_1$};
+\draw[imgvec] (0,0)--(0,1) node[above left,note] {$v_2$};
+\draw[arr] (2.1,0)--node[above,note] {$A$}(3.4,0);
+\begin{scope}[shift={(5.5,0)}]
+\draw[axis] (-1.55,0)--(1.65,0); \draw[axis] (0,-2.3)--(0,2.4);
+\draw[ink,thin] (0,0) ellipse (1 and 2);
+\draw[vec] (0,0)--(0,2) node[above left,note] {$2u_1$};
+\draw[imgvec] (0,0)--(1,0) node[below right,note] {$u_2$};
+\end{scope}
+\end{tikzpicture}

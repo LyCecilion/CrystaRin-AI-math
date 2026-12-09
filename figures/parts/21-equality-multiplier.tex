@@ -1,0 +1,16 @@
+%out 08-optimization-theory/equality-multiplier
+\begin{tikzpicture}[x=1.55cm,y=1.55cm]
+\draw[axis] (-2.12,0) -- (3.03,0) node[note,right] {$x_1$};
+\draw[axis] (0,-1.15) -- (0,2.6) node[note,above] {$x_2$};
+
+\draw[ghost] (0,0) ellipse [x radius=1,y radius=0.5];
+\draw[accent,thick] (0,0) ellipse [x radius={sqrt(16/5)},y radius={sqrt(16/5)/2}];
+\node[note,fill=white,inner sep=1.5pt] at (-0.67,-0.37) {$f=1$};
+\node[note,text=accent,fill=white,inner sep=1.5pt] at (-0.98,-0.75) {$f=16/5$};
+
+\draw[ink,thick] (-0.55,2.55) -- (3.02,-1.02);
+\node[note,left] at (-0.63,2.48) {$x_1+x_2=2$};
+\draw[imgvec] (1.6,0.4) -- ++(0.66,0.66) node[note,text=accent,above right] {$\nabla f,\ \nabla h$};
+\fill[ink] (1.6,0.4) circle[radius=1.7pt];
+\node[note,right=4pt] at (1.6,0.4) {$\left(\frac85,\frac25\right)$};
+\end{tikzpicture}

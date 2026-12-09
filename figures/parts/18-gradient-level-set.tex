@@ -1,0 +1,23 @@
+%out 08-optimization-theory/gradient-level-set
+\begin{tikzpicture}
+\coordinate[draw=none,inner sep=0pt,outer sep=0pt] (P) at (2,1);
+\draw[gridlines] (0,0) circle (1);
+\draw[draw=ink,thin] (0,0) circle ({sqrt(5)});
+\draw[gridlines] (0,0) circle (3);
+\draw[axis] (-3.15,0) -- (3.35,0) node[note,right] {$x_1$};
+\draw[axis] (0,-3.15) -- (0,3.27) node[note,above] {$x_2$};
+
+% The corner uses the same perpendicular directions as the two arrows.
+\draw[draw=ink,thin] ($(P)+(.28,.14)$) -- ($(P)+(.14,.42)$) -- ($(P)+(-.14,.28)$);
+\draw[vec] (P) -- ++(1.36,.68) node[note,right,text=ink,align=left]
+  {$\nabla f(P)=(4,2)$};
+\draw[imgvec] (P) -- ++(-1.28,-.64);
+\node[note,text=accent,fill=white,inner sep=1.5pt,anchor=south west] at (.19,.79)
+  {$-\nabla f(P)$};
+\draw[vec,draw=orange!75!black] (P) -- ++(-.66,1.32)
+  node[note,above right,text=orange!75!black] {tangent $(-1,2)$};
+\fill[ink] (P) circle (1.4pt);
+\node[note,text=ink,below right] at (P) {$P=(2,1)$};
+\node[note,align=left] at (3.08,-2.67)
+  {$f=x_1^2+x_2^2$\\[2pt] Arrows not to scale};
+\end{tikzpicture}

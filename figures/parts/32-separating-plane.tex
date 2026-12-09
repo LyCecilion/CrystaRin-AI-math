@@ -1,0 +1,8 @@
+%out 06-convexity/separating-plane
+\begin{tikzpicture}[scale=1.4]
+\draw[imgshape] (0,0) circle (1);\node at (-.52,-.35) {$C$};
+\coordinate (p) at ({2/sqrt(5)},{1/sqrt(5)});\coordinate (z) at (2,1);\coordinate (x) at (-.4,.31);
+\draw[muted,dashed] ($(p)+(.76,-1.52)$)--($(p)+(-.75,1.5)$) node[right,note] {supporting line};
+\draw[vec] (p)--(x);\draw[imgvec] (p)--(z);
+\fill[ink] (p) circle (1.4pt) node[below left,note] {$p$};\fill[ink] (z) circle (1.4pt) node[right,note] {$x_0=(2,1)$};\fill[ink] (x) circle (1.4pt) node[above,note] {$x$};
+\end{tikzpicture}

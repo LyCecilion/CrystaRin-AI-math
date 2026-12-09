@@ -1,0 +1,24 @@
+%out 07-optimization-basics/local-global-minima
+\begin{tikzpicture}[x=2.05cm,y=0.91cm]
+\draw[axis] (-3.1,0) -- (2.1,0) node[note,right] {$x$};
+\draw[axis] (0,-3.12) -- (0,2.36) node[note,above] {$f(x)$};
+\foreach \xx in {-2,1} {
+  \draw[muted,thin] (\xx,0) -- ++(0,2pt);
+  \node[note,above] at (\xx,0) {$\xx$};
+}
+\draw[ghost] (-2,0) -- (-2,-8/3);
+\draw[ghost] (1,0) -- (1,-5/12);
+\draw[ink,thick,domain=-2.98:1.95,samples=101,smooth,variable=\t]
+  plot (\t,{(\t)^4/4+(\t)^3/3-(\t)^2});
+
+\fill[accent] (-2,-8/3) circle[radius=2.2pt];
+\node[note,text=accent,align=center,below=2pt] at (-2,-8/3)
+  {Global minimum\\$(-2,-8/3)$};
+\fill[accent] (1,-5/12) circle[radius=2.2pt];
+\node[note,text=accent,align=center,below=2pt] at (1,-5/12)
+  {Local minimum\\$(1,-5/12)$};
+\fill[ink] (0,0) circle[radius=1.8pt];
+\draw[muted,thin] (0,0) -- (0.35,0.62)
+  node[note,right] {Ridge $(0,0)$};
+\node[note] at (-1.35,1.5) {$f(x)=\frac{x^4}{4}+\frac{x^3}{3}-x^2$};
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+%out 08-optimization-theory/pca-projections
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+\tikzset{projection/.style={draw=accent,thick},guide/.style={draw=accent,densely dashed,semithick,preaction={draw=white,line width=1.3pt}}}
+\foreach \offset/\direction/\vertical in {0/Horizontal/0,9.4/Vertical/1} {
+  \begin{scope}[shift={(\offset,0)}]
+    \node[paneltitle] at (0,2.39) {\direction\ projection};
+    \draw[axis] (-3.65,0) -- (3.75,0) node[note,right] {$x_1$};
+    \draw[axis] (0,-1.43) -- (0,1.55) node[note,right] {$x_2$};
+    \foreach \x in {-3,3}
+      \node[note,below=4pt] at (\x,0) {$\x$};
+    \foreach \y in {-1,1}
+      \node[note,left=4pt] at (0,\y) {$\y$};
+
+    \ifnum\vertical=0\relax
+      \draw[projection] (-3.42,0) -- (3.42,0);
+      \draw[guide] (0,-1) -- (0,1);
+      \foreach \x in {-3,0,3}
+        \draw[projection,fill=white] (\x,0) circle[radius=3.2pt];
+    \else
+      \draw[projection] (0,-1.27) -- (0,1.27);
+      \draw[guide] (-3,0) -- (3,0);
+      \foreach \y in {-1,0,1}
+        \draw[projection,fill=white] (0,\y) circle[radius=3.2pt];
+    \fi
+    \foreach \x/\y in {-3/0,3/0,0/-1,0/1}
+      \fill[ink] (\x,\y) circle[radius=1.5pt];
+    \node[note,text=accent,below right=2pt] at (0,0) {$\times 2$};
+  \end{scope}
+}
+\fill[ink] (2.48,-2.11) circle[radius=1.5pt] node[note,right=3pt] {Data point};
+\draw[projection,fill=white] (5.25,-2.11) circle[radius=3.2pt] node[note,right=3pt] {Projected point};
+\end{tikzpicture}

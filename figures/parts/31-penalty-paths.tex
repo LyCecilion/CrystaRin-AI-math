@@ -1,0 +1,7 @@
+%out 10-constrained-optimization/penalty-paths
+\begin{tikzpicture}[x=1.9cm,y=2.4cm]
+\draw[axis] (-.36,0)--(2.58,0) node[right,note] {stage};\draw[axis] (-.30,-.89)--(-.30,.86) node[above,note] {$s=x_1+x_2-1$};
+\draw[ink] (0,.666667)--(1,.222222)--(2,.060606);\draw[accent,dashed] (0,-.732051)--(1,-.224745)--(2,-.060660);
+\foreach \x/\y/\p in {0/.666667/1,1/.222222/4,2/.060606/16}{\fill[ink] (\x,\y) circle (1.8pt) node[above,note] {$\sigma=\p$};}
+\foreach \x/\y/\p in {0/-.732051/1,1/-.224745/{1/4},2/-.060660/{1/16}}{\fill[accent] (\x,\y) circle (1.8pt) node[below,note] {$r=\p$};}
+\end{tikzpicture}

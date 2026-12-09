@@ -1,0 +1,7 @@
+%out 10-constrained-optimization/projection-step
+\begin{tikzpicture}[x=1.7cm,y=1.35cm]
+\fill[teal!10] (-.85,0) rectangle (3,1.62);\node[note] at (-.48,1.37) {$D$};
+\draw[axis] (-.85,0)--(3.15,0) node[right,note] {$x$};\draw[axis] (0,-1.35)--(0,1.75) node[above,note] {$y$};
+\draw[vec,dashed] (0,1)--(2,-1);\draw[imgvec] (2,-1)--(2,0);\draw[accent,thin] (1.86,0)--(1.86,-.17)--(2,-.17);
+\foreach \x/\y in {0/1,2/0,2/-1}{\fill[ink] (\x,\y) circle (1.6pt);} \node[note,above right] at (0,1) {$(0,1)$};\node[note,below right] at (2,-1) {$z=(2,-1)$};\node[note,above right] at (2,0) {$\Pi_D(z)=(2,0)$};
+\end{tikzpicture}

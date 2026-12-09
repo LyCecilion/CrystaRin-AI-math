@@ -1,0 +1,25 @@
+%out 07-optimization-basics/local-quadratic
+\begin{tikzpicture}[x=4.2cm,y=1.55cm]
+\draw[axis] (-1.13,0) -- (1.17,0) node[note,right] {$x$};
+\draw[axis] (0,-0.12) -- (0,3.25) node[note,above] {$y$};
+\foreach \xx in {-0.5,0.5,1} {
+  \draw[muted,thin] (\xx,0) -- ++(0,-2pt);
+  \node[note,below] at (\xx,0) {$\xx$};
+}
+\foreach \yy in {1,2,3} {
+  \draw[muted,thin] (0,\yy) -- ++(-2pt,0);
+  \node[note,left] at (0,\yy) {$\yy$};
+}
+\node[note,below left] at (0,0) {$0$};
+
+\draw[accent,thick,domain=-0.9:1,samples=101,smooth,variable=\t]
+  plot (\t,{(\t)^2+(\t)^3+(\t)^4});
+\draw[ink,dashed,semithick,domain=-0.9:1,samples=101,smooth,variable=\t]
+  plot (\t,{(\t)^2});
+\fill[accent] (0,0) circle[radius=2pt];
+
+\draw[accent,thick] (-1.08,2.65) -- (-0.83,2.65)
+  node[note,right] {$f(x)=x^2+x^3+x^4$};
+\draw[ink,dashed,semithick] (-1.08,2.25) -- (-0.83,2.25)
+  node[note,right] {$q(x)=x^2$};
+\end{tikzpicture}

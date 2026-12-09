@@ -1,0 +1,7 @@
+%out 09-unconstrained-optimization/descent-steps
+\begin{tikzpicture}[scale=1.02]
+\draw[axis] (-4.7,0)--(4.9,0) node[right,note] {$x$};\draw[axis] (0,-2.45)--(0,2.55) node[above,note] {$y$};
+\foreach \r in {4.47214,2.68328,1.60997}{\draw[ghost] (0,0) ellipse [x radius=\r,y radius={.5*\r}];}
+\draw[imgvec] (4,1)--(2.4,-.6);\draw[imgvec] (2.4,-.6)--(1.44,.36);\draw[vec,dashed,bend right=0] (4,1) -- (0,0);
+\foreach \x/\y in {4/1,2.4/-.6,1.44/.36,0/0}{\fill[ink] (\x,\y) circle (1.7pt);} \node[note,above right] at (4,1) {$x_0$};\node[note,below right] at (2.4,-.6) {$x_1$};\node[note,above left] at (1.44,.36) {$x_2$};\node[note,below left] at (0,0) {$O$};
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+%out 07-optimization-basics/garden-feasible-interval
+\begin{tikzpicture}[x=2.65cm,y=0.76cm]
+% The plotted ordinate is A(x)-19; the first vertical tick is A=19.
+\fill[teal!9] (6,0) rectangle (7,6.35);
+\draw[axis] (4.17,0) -- (7.63,0) node[note,right] {$x$};
+\draw[axis] (4.17,0) -- (4.17,6.85) node[note,above] {$A(x)$};
+\foreach \yy in {19,21,24,25} {
+  \draw[muted,thin] (4.17,{\yy-19}) -- ++(-2pt,0);
+  \node[note,left=2pt] at (4.17,{\yy-19}) {$\yy$};
+}
+\foreach \xx in {5,6,7} {
+  \draw[muted,thin] (\xx,0) -- ++(0,-2pt);
+  \node[note,below=2pt] at (\xx,0) {$\xx$};
+}
+\draw[ghost] (5,0) -- (5,6);
+\draw[ghost] (6,0) -- (6,5);
+\draw[ghost] (7,0) -- (7,2);
+
+\draw[muted,semithick,domain=4.37:7.42,samples=61,smooth,variable=\t]
+  plot (\t,{\t*(10-\t)-19});
+\node[note] at (6.5,6.62) {$A(x)=x(10-x)$};
+\draw[accent,very thick,domain=6:7,samples=31,smooth,variable=\t]
+  plot (\t,{\t*(10-\t)-19});
+\draw[muted,fill=white] (5,6) circle[radius=2.3pt];
+\node[note,above=2pt] at (5,6) {$(5,25)$};
+\fill[accent] (6,5) circle[radius=2.3pt];
+\node[note,text=accent,above right] at (6,5) {$(6,24)$};
+\fill[accent] (7,2) circle[radius=2.3pt];
+\node[note,text=accent,above right] at (7,2) {$(7,21)$};
+
+\draw[accent,very thick] (6,0) -- (7,0);
+\node[note,text=accent] at (6.5,-0.78) {Allowed lengths};
+\end{tikzpicture}
